@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a test drive | RecondHub Motors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#C2410C}a:hover{color:#9A3412}
+input,select{font:inherit}
+button{font:inherit;cursor:pointer}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#1C1C1E}
+.field input,.field select{height:44px;border:1px solid #D9D9DC;border-radius:10px;padding:0 12px;background:#fff;color:#0F172A;font-weight:400;font-size:14px}
+.field input:focus,.field select:focus{outline:2px solid #F97316;outline-offset:1px}
+.err-t{font-size:12px;font-weight:500;color:#B91C1C;min-height:0}
+.navl{color:#1C1C1E;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding:0 8px}
+.navl:hover{color:#C2410C}
+.field input[type=date]{min-width:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Please turn on JavaScript to use this page.</noscript>
+<template id="tpl">
+<div class="u1">
+<header class="u2">
+<div class="u3">
+<a class="u4" href="index.html" aria-label="RecondHub Motors home"><div class="u5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h-1a1 1 0 0 1-1-1v-4l2-5h12l3 5v4a1 1 0 0 1-1 1h-1"></path><circle cx="8" cy="17" r="2"></circle><circle cx="16" cy="17" r="2"></circle><path d="M5 12h14"></path></svg></div><div class="u6">RecondHub <span class="u7">Motors</span></div></a>
+<nav class="u8" aria-label="Site">
+<a class="navl" href="index.html#cars">Cars</a>
+<a class="navl" href="#visit">Visit us</a>
+</nav>
+</div>
+</header>
+<main class="u260">
+<nav class="u261" aria-label="Breadcrumb">
+<a class="u262" href="index.html">All cars</a><span aria-hidden="true">&#8250;</span>
+<a class="u262" href="{{ car.href }}">{{ car.model }}</a><span aria-hidden="true">&#8250;</span>
+<span class="u263" aria-current="page">Book a test drive</span>
+</nav>
+<div class="u209">
+<div class="u290">
+<sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+<form class="u291" onSubmit="{{ submit }}">
+<div><h1 class="u16">Book a test drive</h1><p class="u292">Tell us who you are and when you would like to drive. We will call you to confirm.</p></div>
+<fieldset class="u293">
+<legend class="u294">1. Your details</legend>
+<div class="u295">
+<label class="field u190">Full name<input value="{{ form.name }}" onChange="{{ set.name }}" placeholder="e.g. Aiman Hakim"><span class="err-t">{{ err.name }}</span></label>
+<label class="field">Phone<input type="tel" value="{{ form.phone }}" onChange="{{ set.phone }}" placeholder="e.g. 012-345 6789"><span class="err-t">{{ err.phone }}</span></label>
+<label class="field">Email (optional)<input type="email" value="{{ form.email }}" onChange="{{ set.email }}" placeholder="name@example.com"></label>
+</div>
+</fieldset>
+<fieldset class="u293">
+<legend class="u294">2. Date and time</legend>
+<label class="field u296">Date<input type="date" value="{{ form.date }}" onChange="{{ set.date }}" placeholder=""><span class="err-t">{{ err.date }}</span></label>
+<div class="u43" role="group" aria-label="Time">
+<div class="u156">Time (about 30 minutes)</div>
+<div class="u297">
+<sc-for list="{{ slots }}" as="t" hint-placeholder-count="12">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="{{ t.style }}">{{ t.label }}</button>
+</sc-for>
+</div>
+</div>
+</fieldset>
+<div class="u298">
+<a class="u77" href="{{ car.href }}">Cancel</a>
+<button class="u299" type="submit">Send request</button>
+</div>
+</form>
+</sc-if>
+<sc-if value="{{ showDone }}" hint-placeholder-val="{{ false }}">
+<div class="u300" role="status">
+<div class="u301"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></div>
+<h1 class="u16">Test drive requested</h1>
+<p class="u302">{{ doneText }}</p>
+<p class="u172">The showroom will call {{ form.phone }} to confirm. Until then the request is Pending.</p>
+<div class="u303"><a class="u304" href="index.html">Back to all cars</a><a class="u77" href="{{ car.href }}">View the car again</a></div>
+</div>
+</sc-if>
+</div>
+<aside class="u275">
+<div class="u305">
+<div class="u306"><svg width="120" height="64" viewBox="0 0 120 64" fill="none" stroke="#9A9AA0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Car photo placeholder"><path d="M8 46V36l12-4 14-14h40l18 14 18 4v10h-8"></path><path d="M30 46h50"></path><circle cx="22" cy="46" r="8"></circle><circle cx="90" cy="46" r="8"></circle></svg></div>
+<div class="u307">
+<div class="u308">You are booking</div>
+<h2 class="u199">{{ car.title }}</h2>
+<div class="u38">{{ car.meta }}</div>
+<div class="u309">{{ car.priceLabel }}</div>
+</div>
+</div>
+<div class="u310">
+<div class="u283">Where to come</div>
+<div>RecondHub Motors</div><div>[YOUR ADDRESS]</div><div>Open daily 09:00 to 18:00</div><div>[YOUR PHONE]</div>
+</div>
+<div class="u311">
+<div class="u283">What happens next</div>
+<div><b class="u7">1.</b> Your request goes to the showroom team as a Pending booking.</div>
+<div><b class="u7">2.</b> A team member calls you to confirm the date and time.</div>
+<div><b class="u7">3.</b> Bring your driving licence on the day.</div>
+</div>
+</aside>
+</div>
+</main>
+<footer class="u41" id="visit">
+<div class="u42">
+<div class="u43"><div class="u44">Visit us</div><div class="u45">RecondHub Motors</div><div class="u46">[YOUR ADDRESS]</div><div class="u46">Open daily 09:00 to 18:00</div></div>
+<div class="u43"><div class="u44">Contact</div><div class="u46">[YOUR PHONE]</div><div class="u46">hello@example.com</div><div class="u47">Showroom details come from Settings.</div></div>
+<div class="u43"><a class="u48" href="dashboard.html">Staff sign in</a></div>
+</div>
+</footer>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script src="js/test-drive.js"></script>
+<script>DC.mount(document.getElementById('app'), document.getElementById('tpl'), Component);</script>
+</body>
+</html>
